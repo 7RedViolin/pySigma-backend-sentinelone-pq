@@ -102,7 +102,7 @@ class SentinelOnePQBackend(TextQueryBackend):
 
     def finalize_query_json(self, rule: SigmaRule, query: str, index: int, state:ConversionState) -> dict:
         query += ' | columns ' + ",".join(rule.fields) if rule.fields else ''
-        return {"query":query, "title":rule.title, "id":rule.id, "description": rule.description}
+        return {"query":query, "title":rule.title, "id":str(rule.id) if rule.id else None, "description": rule.description}
     
     def finalize_output_json(self, queries: List[str]) -> dict:
         return {"queries":queries}
